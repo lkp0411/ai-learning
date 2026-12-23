@@ -40,3 +40,10 @@ Desktop.ini
 # ---------- 说明 ----------
 # 故意没有忽略 *.log：train_run.log / ablation.log 是训练结果的证据，值得提交
 # 也故意没有忽略 *.png：训练曲线图被 README 引用
+
+# ---------- RAG 项目的大文件（week_4_5_6 / week_3）----------
+week_4_5_6/models/
+week_4_5_6/deploy/llama/
+week_4_5_6/deploy/models/
+week_3/models/
+*.gguf
