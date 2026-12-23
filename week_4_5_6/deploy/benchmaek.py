@@ -1,4 +1,5 @@
 import asyncio
+import os
 #Python 异步编程核心，用来“同时发多个请求”
 import json
 import time
@@ -8,7 +9,7 @@ import httpx
 from pathlib import Path
 
 URL = "http://127.0.0.1:8080/v1/chat/completions"
-MODEL = "qwen2.5-3b-q8"
+MODEL = os.environ.get("BENCH_MODEL", "qwen2.5-3b-q4")
 
 BASE_DIR = Path(__file__).resolve().parent
 

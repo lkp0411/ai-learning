@@ -103,10 +103,10 @@ def rewrite_query(history,current_query):
 改写结果："""
 
     msgs = [
-        {"role":"system","contetnt":system_prompt},
+        {"role":"system","content":system_prompt},
         {"role": "user", "content": user_content},
     ]
-    rewritten = generate_text(msgs,maxtokens=60,temperature=0.1)
+    rewritten = generate_text(msgs,max_tokens=60,temperature=0.1)
 
     for prefix in ["改写结果:","改写后的问题:","问题:"]:
         if rewritten.startswith(prefix):
