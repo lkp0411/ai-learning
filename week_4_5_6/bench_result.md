@@ -125,6 +125,22 @@
 5. **--flash-attn on（F）可启动、不报错**，吞吐与 P95 都在误差范围内，没有明显提升（Blackwell 8GB、Q4 短序列下）。
 6. 6 组启动耗时都在 2.45–2.69s，显存只有 C 明显上升，说明 `-np`/batch/flash-attn 对显存影响很小。
 
+### 7.1 口径说明：短 prompt（benchmark） vs RAG 长 prompt
+
+本表测的是 `benchmaek.py` 发给 llama-server 的 prompt 只有问题本身（十几 token），prefill 几乎为零；而 RAG 真实链路会把检索到的资料 + 规则 + 示例一起拼进 prompt（例如 §5 的 #4 题 prompt 是 2107 token）。因此：
+
+- **不能把本表绝对值直接当 RAG 的 TTFT/吞吐**：短 prompt 下 `-c 4096 -np 8` 每槽只有 512 token，够用且更快；但 RAG 的 2107 token prompt 会直接返回 `400 exceeds the available context size`（Day5 实测），所以 RAG 默认部署仍是 `-c 16384 -np 4`（每槽 4096）。
+- **结论只适用于短 prompt 场景**（如 §5 里的检索问答，输出 128 token 内）：`-c 4096 -np 8` 是产能最优；换成长 prompt 要把 `-np` 降回 4 或 `-c` 加到 32768。
+- §5 的 RAG 端到端延迟（retrieve ≈115ms、generate ≈359ms、总 473ms）是在 `-c 16384 -np 4` 下测的，和本表的短 prompt 吞吐不同口径。
+
+### 7.2 并发 vs 吞吐（A/B 两组）
+
+![并发 vs 吞吐](deploy/bench_curve_ab.png)
+
+- A（`-c 4096 -np 4`）：并发 1/2/4/8 = 111/181/237/231 tok/s，并发 4 起趋于饱和。
+- B（`-c 4096 -np 8`）：113/188/278/253 tok/s，并发 4/8 提升约 17%/9%，P95(8) 从 4.21s 降到 3.77s。
+- B 组未重跑第二轮（任务里为可选）；本轮数字即实际测量值，波动范围见上表注释。
+
 ## 八、本机部署决策记录（≤300 字）
 
 本机为 Windows + RTX 5060 Laptop 8GB，未安装 WSL2。vLLM 仅支持 Linux，且 8GB 显存下 3B AWQ 加 KV cache 余量很紧，Blackwell（sm_120）生态兼容仍不稳定。因此主线选择原生 Windows 的 llama.cpp + GGUF Q4_K_M。

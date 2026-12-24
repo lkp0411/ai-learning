@@ -1,16 +1,16 @@
 # 面试问答（RAG 项目）
 
-1. **切分策略怎么定？**
-   试过 fixed / paragraph / heading 三种。最终用 heading：保留标题上下文最完整；超长段落再二次切分并加 overlap。扩到 380 chunk 后重测 Recall@3 95%、Recall@5 100%；唯一掉点 #5，是「第十五五」第三章「主要目标」整章被切成一块，7%/5.5% 被稀释。
+1. **vLLM / llama.cpp 为什么快？**
+   vLLM 靠 PagedAttention（显存按页管理 KV cache，避免碎片/预分配浪费）+ continuous batching（请求级动态组批，不等整批结束）；llama.cpp 靠 GGUF 量化（Q4/Q8 降低权重带宽）+ 多 slot 并行 + prompt 前缀缓存，且纯 C++ 原生跑在消费级 Windows。
 
-2. **怎么防幻觉？**
-   三层：规则放 user 末尾 + few-shot；检索低分（top1<0.5）强制拒答，阈值扫描 t=0.50 时正确拒答 70%、误拒 0%；答案数字提取后回 used 原文做子串校验，抓出「700万」「十七%」。1.5B 拒答率 80%，3B 100%。
+2. **量化掉了多少质量？**
+   Q4_K_M vs Q8_0 闭卷 10 题各有约 3 处事实错误，方向不同、数量接近（都有“十五五→十四五”混淆）；必须接 RAG 后 30 题同口径再判。代价/speed：Q4 快约 1.4×、省 1.1GB 显存（4.3GB vs 5.4GB）。
 
-3. **rerank 值不值？**
-   跨段首位命中 90%→100%，Recall@2 80%→90%，gold 平均排名 1.75→1.55；代价 30 题耗时 70s→113s（+60%）。召回敏感场景值，延迟敏感可只用向量 top5。
+3. **8GB 卡怎么部署？**
+   显存账本：Q4_K_M 4.3GB、Q8_0 5.4GB、fp16(transformers) 5.8GB；7B fp16 理论 15.24GB 跑不动。选 Q4_K_M + `-np 4/8`，`-ngl 99` 全放 GPU；RAG 默认 `-c 16384 -np 4`（每槽 4096 容纳长 prompt）。
 
-4. **recall 怎么测？**
-   自建 30 题（10 单段 / 10 跨段 / 10 无答案），gold_chunk_ids 人工标注；跨段题要求两个 gold 都进 top-k，Recall@1 物理上不可能，改看首位命中 / Recall@2 / 平均排名。扩容后 gold 必须重标，否则指标是假的。
+4. **TTFT 和吞吐怎么取舍？**
+   TTFT P50 几十 ms 不是瓶颈（短 prompt 下 22ms）；并发 1→4 吞吐 115→296 tok/s，4→8 受 slot/显存带宽限制；P95 随并发涨，最优并发约 4（短 prompt 场景 8 可再涨一点但长 prompt 每槽不够）。RAG 真实场景看端到端：稳态 473ms，generate 占 76%。
 
-5. **上线瓶颈在哪？**
-   检索快（FAISS 毫秒级，380 chunk 平均 10.5ms）；瓶颈在生成（1.5B 30 题 67s，3B 103s）和多轮改写多一次生成。FastAPI 单例加载模型避免每请求 load。下一步：模型量化/换更大模型、缓存高频问题、rerank 按需开启。
+5. **为什么没上 vLLM？**
+   本机 Windows 原生 + 未装 WSL2 + 8GB 显存 + Blackwell(sm_120) 兼容生态不稳定；vLLM 仅支持 Linux 且需更长安装链路。若换 Linux + 更大显存，会优先评估 vLLM。
