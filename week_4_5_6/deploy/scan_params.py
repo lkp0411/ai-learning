@@ -1,7 +1,7 @@
 """Day 6: llama.cpp 参数扫描脚本。
 
 对每组参数：启动 llama-server -> 等可服务 -> 记录启动耗时/显存 -> warmup
--> 调 benchmaek.py 跑并发 1/2/4/8 -> 停止服务 -> 存 bench_<组>.json。
+-> 调 benchmark.py 跑并发 1/2/4/8 -> 停止服务 -> 存 bench_<组>.json。
 
 用法:
     python deploy/scan_params.py            # 跑全部组 A-F
@@ -24,7 +24,7 @@ GGUF = ROOT / "models" / "gguf" / "qwen2.5-3b-instruct-q4_k_m.gguf"
 ALIAS = "qwen2.5-3b-q4"
 MODEL_URL = "http://127.0.0.1:8080/v1/models"
 
-# 固定不变：模型 Q4_K_M、-ngl 99、benchmaek 的 10 题 / max_tokens=128
+# 固定不变：模型 Q4_K_M、-ngl 99、benchmark 的 10 题 / max_tokens=128
 BASE = [str(LLAMA), "-m", str(GGUF), "--host", "127.0.0.1", "--port", "8080",
         "-ngl", "99", "--alias", ALIAS]
 
@@ -124,11 +124,11 @@ def run_group(key, dry=False):
         env = dict(os.environ)
         env["PYTHONIOENCODING"] = "utf-8"
         env["BENCH_MODEL"] = ALIAS
-        r = subprocess.run([sys.executable, str(DEPLOY / "benchmaek.py")],
+        r = subprocess.run([sys.executable, str(DEPLOY / "benchmark.py")],
                            cwd=str(DEPLOY), env=env, capture_output=True,
                            text=True, encoding="utf-8", errors="replace", timeout=600)
         if r.returncode != 0:
-            print(" benchmaek 失败:", r.stdout[-800:], r.stderr[-800:])
+            print(" benchmark 失败:", r.stdout[-800:], r.stderr[-800:])
             return {"group": key, "config": label, "error": f"bench failed rc={r.returncode}"}
 
         result = json.loads((DEPLOY / "bench_result.json").read_text(encoding="utf-8"))

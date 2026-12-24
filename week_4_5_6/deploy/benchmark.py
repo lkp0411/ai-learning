@@ -88,6 +88,20 @@ async def run_concurrency(concurrency, questions, rounds=20):
             results.extend(batch_res)
     return results
 
+def percentile(vals, q):
+    """线性插值百分位（与 numpy.percentile 默认算法一致）。
+
+    旧写法 sorted(vals)[int(len*0.95)] 在 n=20 时下标是 19，取到的是最大值，
+    并不是 P95。这里显式用线性插值，并单独给出 max 供对照。
+    """
+    s = sorted(vals)
+    if not s:
+        return None
+    k = (len(s) - 1) * q
+    f = int(k)
+    c = min(f + 1, len(s) - 1)
+    return s[f] + (s[c] - s[f]) * (k - f)
+
 def summarize(results):
     valid = [r for r in results if "error" not in r and r.get("ttft") is not None]
     if not valid:
@@ -96,13 +110,16 @@ def summarize(results):
     totals = [r["total"] for r in valid]
     tps = [r["tpot"] for r in valid if r.get("tpot")]
     total_tokens = sum(r["tokens"] for r in valid)
-    wall = sum(totals)  # 简化：用分批总时间更准，下面说明
     return {
         "n": len(valid),
         "ttft_p50": statistics.median(ttfts),
-        "ttft_p95": sorted(ttfts)[int(len(ttfts) * 0.95)],
+        "ttft_p95": percentile(ttfts, 0.95),
+        "ttft_p99": percentile(ttfts, 0.99),
+        "ttft_max": max(ttfts),
         "total_p50": statistics.median(totals),
-        "total_p95": sorted(totals)[int(len(totals) * 0.95)],
+        "total_p95": percentile(totals, 0.95),
+        "total_p99": percentile(totals, 0.99),
+        "total_max": max(totals),
         "tpot_avg": statistics.mean(tps) if tps else None,
         "total_tokens": total_tokens,
     }

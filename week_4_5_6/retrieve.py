@@ -49,6 +49,17 @@ def load_index(index_dir=None):
     return index, metadata
 
 
+_INDEX_CACHE = {}
+
+
+def _get_index(index_dir):
+    """索引只加载一次（按目录缓存），避免每次检索重读 FAISS 与 metadata。"""
+    key = index_dir or os.path.join(BASE_DIR, "index")
+    if key not in _INDEX_CACHE:
+        _INDEX_CACHE[key] = load_index(key)
+    return _INDEX_CACHE[key]
+
+
 def retrieve(query, top_k=2, index_dir=None, use_rerank=False, fetch_k=10):
     """检索。
 
@@ -57,7 +68,7 @@ def retrieve(query, top_k=2, index_dir=None, use_rerank=False, fetch_k=10):
                       此时 results[i]["score"] 是 rerank 概率(0~1)，
                       results[i]["vec_score"] 仍是原来的向量相似度。
     """
-    index, metadata = load_index(index_dir)
+    index, metadata = _get_index(index_dir)
 
     # 🔥 BGE 模型对 query 必须加这句指令
     instruction = "为这个句子生成表示以用于检索相关文章："

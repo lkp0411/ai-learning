@@ -1,8 +1,6 @@
 import os
 import re
 import json
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 from retrieve import retrieve
 from verify import check_groundedness
 import time

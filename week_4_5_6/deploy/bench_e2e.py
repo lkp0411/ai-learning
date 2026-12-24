@@ -28,11 +28,22 @@ for it in items:
         f"generate={t.get('generate_ms', 0):.0f} "
         f"verify={t.get('verify_ms', 0):.0f}"
     )
+def percentile(vals, q):
+    """线性插值百分位（与 numpy.percentile 默认算法一致）。n=10 下这也是 max，故同时打印 max。"""
+    s = sorted(vals)
+    if not s:
+        return 0.0
+    k = (len(s) - 1) * q
+    f = int(k)
+    c = min(f + 1, len(s) - 1)
+    return s[f] + (s[c] - s[f]) * (k - f)
+
 print("\n=== 平均值 ===")
 for key in ["rewrite_ms", "retrieve_ms", "generate_ms", "verify_ms", "total_ms"]:
     vals = [r.get(key, 0) for r in rows]
     print(f"{key}: mean={statistics.mean(vals):.1f}ms  "
-          f"p95={sorted(vals)[int(len(vals) * 0.95)]:.1f}ms")
+          f"p95={percentile(vals, 0.95):.1f}ms  p99={percentile(vals, 0.99):.1f}ms  "
+          f"max={max(vals):.1f}ms")
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(rows, f, ensure_ascii=False, indent=2)
