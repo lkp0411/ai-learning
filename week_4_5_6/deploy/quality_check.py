@@ -32,7 +32,7 @@ def ask(question,model_alias,url):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--alias",default="qwen2.5-3b-q8", help="llama-server 启动时的 --alias")
+    ap.add_argument("--alias",default="qwen2.5-3b-q4", help="llama-server 启动时的 --alias")
     ap.add_argument("--url", default="http://127.0.0.1:8080/v1/chat/completions")
     ap.add_argument("--n",type=int,default=10)
     args = ap.parse_args()

@@ -20,7 +20,14 @@ deploy/llama/llama-server.exe -m models/gguf/qwen2.5-3b-instruct-q4_k_m.gguf \
   --host 127.0.0.1 --port 8080 -ngl 99 -c 16384 -np 4 --alias qwen2.5-3b-q4
 ```
 
-**基准测试脚本（scan_params.py / benchmark.py）用短 prompt，不需要 16k**，它们自己用 `-c 4096 -np 4/8/2` 启动。
+**短 prompt 基准 / 评测命令**（`-c 4096 -np 8`，参数扫描中并发 8 最优；Day 7 的 `perf/baseline.json` 这一轮用的是 `-c 4096 -np 4`）：
+
+```bash
+deploy/llama/llama-server.exe -m models/gguf/qwen2.5-3b-instruct-q4_k_m.gguf \
+  --host 127.0.0.1 --port 8080 -ngl 99 -c 4096 -np 8 --alias qwen2.5-3b-q4
+```
+
+**基准测试脚本（`scan_params.py` / `benchmark.py`）用短 prompt，不需要 16k**，它们自己会用 `-c 4096 -np 4/8/2` 启动 server。
 
 - `-ngl 99`：所有层放 GPU
 - `-c/--ctx-size`：**所有槽共享的总上下文**，每槽上下文 = `-c / -np`。例如 `-c 4096 -np 4` → 每槽 1024；`-c 16384 -np 4` → 每槽 4096
