@@ -277,6 +277,13 @@
 
 > 新增产物：`rag_evalset_v2.jsonl`（新 gold）、`eval_manual_300chunks.csv`、`eval_manual_300chunks_raw.jsonl`；旧索引备份在 `index_33chunks/`。
 
+## 第 6 周补充：部署与性能
+
+第 6 周的重心从“质量评测”转向“部署性能”：llama.cpp + GGUF Q4_K_M 部署、并发压测、参数扫描。
+
+量化质量对比（Q4 vs Q8，闭卷 10 题 + 第 7 周 RAG 30 题）见 [`../../bench_result.md`](../../bench_result.md) 和 [`perf/quality_rag30.md`](../../../week_4_5_6/perf/quality_rag30.md)。
+RAG 端到端延迟拆解见 [`../../bench_result.md`](../../bench_result.md) §5 与 [`e2e_latency.json`](../../../week_4_5_6/e2e_latency.json)。
+
 ## 10. 第六周：部署、量化与端到端延迟（摘要）
 
 完整记录见同目录 `bench_result.md`。

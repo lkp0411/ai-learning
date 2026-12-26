@@ -16,6 +16,9 @@ with open(EVALSET, "r", encoding="utf-8") as f:
 
 items = items[:10]  # 取前 10 题
 
+# 正式测 10 题前先 warmup 一次（结果丢弃），让 BGE/reranker 完成首次初始化
+ask_rag("预热一下，随便问个问题", top_k=5, use_rerank=True)
+
 rows = []
 for it in items:
     ans,results,info = ask_rag(it["q"],top_k = 5,use_rerank=True)
