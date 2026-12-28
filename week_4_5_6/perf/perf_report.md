@@ -130,3 +130,54 @@
 - 脚本：`perf/opt_retest.py`（只跑 long/xlong × 并发 1/4）、`perf/run_opt_suite.py`（自动起停 5 组）、`perf/kv_quality_rag.py`（RAG 长链路质量抽样）
 - 原始数据：`perf/opt_baseline.json`、`opt_flash.json`、`opt_batch.json`、`opt_ctx32k.json`、`opt_kv_q8_0.json`、`opt_kv_q4_0.json`、`opt_suite_meta.json`
 - 质量抽样：`perf/kv_baseline_rag5.json`、`kv_q8_0_rag5.json`、`kv_q4_0_rag5.json`、`quality_check_{baseline,kv_q8_0,kv_q4_0}.jsonl`
+
+## 5. Day 5：应用层性能剖析 + 异步修复 + 索引缓存
+
+### 5.1 分段耗时（perf/profile_rag.py，10 题）
+
+环境：Q4_K_M 3B HTTP 后端（llama-server `-c 16384 -np 4`），rerank 开，top_k=5，无历史。脚本手工串起 `retrieve → _build_context → generate_text → check_groundedness`，不做 rewrite（无历史时 rewrite≈0）。
+
+| 阶段 | mean (ms) | 占 e2e | 说明 |
+|---|---|---|---|
+| encode | 5.4 | 1.2% | BGE-small-zh 编码 question（含 instruction 前缀） |
+| faiss | 0.07 | <0.1% | 277 chunk FlatIP 搜索 |
+| rerank | 88.4 | 19.2% | bge-reranker-base 对 top10 精排 |
+| retrieve 合计 | 93.8 | 20.4% | encode + faiss + rerank |
+| generate | 366.0 | 79.6% | 3B 生成 JSON 答案 |
+| verify | 0.03 | <0.1% | 数字回查原文 |
+| **e2e** | **459.9** | 100% | |
+
+原始数据：`perf/profile_rag.json`（10 行明细 + summary）。
+
+### 5.2 索引缓存（retrieve.py）
+
+- 缓存前：每次 `retrieve()` 都 `load_index()` 从磁盘读 `index/faiss.index` + `metadata.jsonl`。
+- 缓存后：模块级 `_INDEX_CACHE`（按 `index_dir` 为 key），进程内只读一次。
+- 效果：FAISS 搜索本身只有 **0.07ms**，说明索引计算不是瓶颈，省下的是每次调用的磁盘 IO（在 retrieve_total 中不再重复出现）；同时 `load_index()` 保留原函数，缓存只包在 `_get_index()` 里。
+- 代价：索引常驻内存（约 1MB 级），切换 index 目录时需换 key（或重启）。
+
+### 5.3 FastAPI 异步阻塞修复 + before/after
+
+修复：`app/main.py` 的 `async def query_rag` 里原来是同步 `ask_rag(...)`，会卡住 uvicorn 事件循环；改为 `await run_in_threadpool(ask_rag, query=..., top_k=..., use_rerank=..., history=...)`（等价于 `asyncio.to_thread`，Starlette 自带线程池）。
+
+验证：`perf/load_test.py` 打 `http://127.0.0.1:8000/query`，每档 8 个请求（外加 1 次 warmup，wall 含 warmup），Q4 HTTP 后端，rerank 关，top_k=5：
+
+| 并发 | before wall | before p50 | before p95 | after wall | after p50 | after p95 |
+|---|---|---|---|---|---|---|
+| 1 | 2.90s | 0.27s | 0.37s | 2.84s | 0.26s | 0.38s |
+| 2 | 2.53s | 0.43s | 0.62s | 2.03s | 0.32s | 0.75s |
+| 4 | 2.58s | 1.03s | 1.17s | **1.25s** | **0.40s** | 0.51s |
+| 8 | 2.57s | 1.24s | 2.30s | **1.14s** | **0.63s** | **0.88s** |
+
+- 并发 4：wall 2.58s → 1.25s（约 2.1×），单请求 p50 1.03s → 0.40s。
+- 并发 8：wall 2.57s → 1.14s，p50 1.24s → 0.63s；但受 llama-server 只有 4 个槽限制，第 5–8 个请求排队，p95 0.88s（仍好于 before 的 2.30s）。
+- 并发 1 两版无差别（单个请求没有可并发的对象），2.90 vs 2.84 是噪声。
+- 原始数据：`perf/load_test_before.json`、`perf/load_test_after.json`。
+
+### 5.4 三个问题
+
+1. **每段占比**：generate 366ms（79.6%）、rerank 88ms（19.2%）、encode 5.4ms（1.2%）、faiss 0.07ms（<0.1%）、verify 0.03ms（<0.1%）。
+2. **只优化一个改哪个**：generate 是绝对大头 → 控制 `max_tokens`、精简 prompt / 资料条数、高频问题缓存；rerank 用 88ms 换「跨段 R@1 90%→100%、Recall@2 80%→90%」性价比高，保留开启；faiss / verify 可忽略。
+3. **FastAPI 并发阻塞修好了**：并发 4 的 wall 从 2.58s 降到 1.25s（不再 4×串行）；并发 8 仍受限 llama-server 4 槽排队，p95 0.88s。
+
+产物：`perf/profile_rag.py` / `profile_rag.json`、`perf/load_test.py` / `load_test_before.json` / `load_test_after.json`、`perf/perf_report.md`（本节）；代码改动：`retrieve.py`（`return_timing` + 索引缓存）、`app/main.py`（`run_in_threadpool`）。

@@ -1,5 +1,6 @@
 import json
 import os
+import time          # 🔴 新增
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
@@ -60,25 +61,35 @@ def _get_index(index_dir):
     return _INDEX_CACHE[key]
 
 
-def retrieve(query, top_k=2, index_dir=None, use_rerank=False, fetch_k=10):
+def retrieve(query, top_k=2, index_dir=None, use_rerank=False, fetch_k=10, return_timing=False):
     """检索。
 
-    use_rerank=False：纯向量检索，返回 top_k（与昨天完全一致）。
+    use_rerank=False：纯向量检索，返回 top_k。
     use_rerank=True ：向量粗排捞 fetch_k 个，再用 bge-reranker 精排，返回 top_k。
-                      此时 results[i]["score"] 是 rerank 概率(0~1)，
-                      results[i]["vec_score"] 仍是原来的向量相似度。
+
+    return_timing=False：返回 results（list），与原来一致，向后兼容。
+    return_timing=True ：返回 (results, timing)，timing 含 encode_ms / faiss_ms / rerank_ms / total_ms。
     """
+    timing = {}
+    t0 = time.perf_counter()
+
     index, metadata = _get_index(index_dir)
 
     # 🔥 BGE 模型对 query 必须加这句指令
     instruction = "为这个句子生成表示以用于检索相关文章："
     query_text = instruction + query
 
+    # ① 问题编码
     query_vec = model.encode([query_text], convert_to_numpy=True)
     faiss.normalize_L2(query_vec)
+    t1 = time.perf_counter()
+    timing["encode_ms"] = (t1 - t0) * 1000
 
+    # ② FAISS 向量搜索
     k = max(top_k, fetch_k) if use_rerank else top_k
     distances, indices = index.search(query_vec, k)
+    t2 = time.perf_counter()
+    timing["faiss_ms"] = (t2 - t1) * 1000
 
     results = []
     for dist, idx in zip(distances[0], indices[0]):
@@ -86,21 +97,31 @@ def retrieve(query, top_k=2, index_dir=None, use_rerank=False, fetch_k=10):
             continue
         results.append({
             "score": float(dist),
-            "vec_score": float(dist),   # 保留原始向量分，拦截阈值用它
+            "vec_score": float(dist),
             "source": metadata[idx]["source"],
             "chunk_id": metadata[idx]["chunk_id"],
             "text": metadata[idx]["text"],
         })
 
+    # ③ rerank（可选）
     if use_rerank and results:
         reranker = get_reranker()
         pairs = [[query, r["text"]] for r in results]
         logits = reranker.predict(pairs)
-        probs = 1.0 / (1.0 + np.exp(-np.asarray(logits, dtype=float)))  # sigmoid
+        probs = 1.0 / (1.0 + np.exp(-np.asarray(logits, dtype=float)))
         order = np.argsort(probs)[::-1]
         results = [{**results[i], "score": float(probs[i])} for i in order]
+        t3 = time.perf_counter()
+        timing["rerank_ms"] = (t3 - t2) * 1000
+    else:
+        timing["rerank_ms"] = 0.0
 
-    return results[:top_k]
+    timing["total_ms"] = (time.perf_counter() - t0) * 1000
+
+    final = results[:top_k]
+    if return_timing:
+        return final, timing
+    return final
 
 
 if __name__ == "__main__":
@@ -110,3 +131,8 @@ if __name__ == "__main__":
         for i, res in enumerate(retrieve(query, top_k=3, use_rerank=mode)):
             print(f"--- {i+1} | score={res['score']:.4f} | vec={res['vec_score']:.4f} | {res['source']} | chunk {res['chunk_id']} ---")
             print(res["text"][:80].replace("\n", " "))
+
+    # 单独打印 timing
+    print("\n===== timing =====")
+    _, t = retrieve(query, top_k=3, use_rerank=True, return_timing=True)
+    print(t)

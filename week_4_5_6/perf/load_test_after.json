@@ -1,0 +1,30 @@
+[
+  {
+    "concurrency": 1,
+    "wall_s": 2.836,
+    "success": "8/8",
+    "total_p50_s": 0.262,
+    "total_p95_s": 0.38
+  },
+  {
+    "concurrency": 2,
+    "wall_s": 2.029,
+    "success": "8/8",
+    "total_p50_s": 0.315,
+    "total_p95_s": 0.754
+  },
+  {
+    "concurrency": 4,
+    "wall_s": 1.251,
+    "success": "8/8",
+    "total_p50_s": 0.397,
+    "total_p95_s": 0.514
+  },
+  {
+    "concurrency": 8,
+    "wall_s": 1.144,
+    "success": "8/8",
+    "total_p50_s": 0.634,
+    "total_p95_s": 0.879
+  }
+]
