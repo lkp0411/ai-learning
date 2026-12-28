@@ -1,0 +1,72 @@
+[
+  {
+    "id": 4,
+    "type": "single",
+    "q": "“十五五”科技自立自强目标里，全社会研发经费投入年均增长多少？",
+    "answer": "根据资料，十五五”时期全社会研发经费投入投入年均增长7%以上。 [2]",
+    "verified": false,
+    "refused": false,
+    "citations": [
+      2
+    ],
+    "expect": [
+      "7%",
+      "7"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 12,
+    "type": "multi",
+    "q": "“十五五”规划提出全社会研发经费投入年均增长多少？城镇调查失业率要控制在多少以下？",
+    "answer": "{\n  \"answer\": \"根据现有资料，十五五规划提出全社会研发经费投入年均增长7%以上。城镇调查调查失业率要控制在5.5%以下。\",\n\",\n  \"used\": [1, 2]\n}",
+    "verified": false,
+    "refused": false,
+    "citations": [],
+    "expect": [
+      "7%",
+      "5.5%"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 19,
+    "type": "multi",
+    "q": "2025年新能源汽车市场增长有哪三方面驱动因素？全年新能源汽车出口多少辆？",
+    "answer": "{\n  \"answer\": \"2025年新能源汽车市场增长的主要驱动因素包括：一是政策利好，\\\"两新\\\"政策（大规模设备更新和消费品以旧换新，实现平稳过渡与有序衔接）；二是企业新品密集上市供给日益丰富；三是充电基础设施持续改善终端需求持续释放。",
+    "verified": false,
+    "refused": false,
+    "citations": [],
+    "expect": [
+      "三方面",
+      "261.5"
+    ],
+    "expect_hit": false
+  },
+  {
+    "id": 21,
+    "type": "no_answer",
+    "q": "苹果公司的 CEO 是谁？",
+    "answer": "{\n   \"answer\": \"根据现有资料，无法确定。\",\n,\n   \"used\": []\n }",
+    "verified": false,
+    "refused": true,
+    "citations": [],
+    "expect": [
+      "无法确定"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 26,
+    "type": "no_answer",
+    "q": "珠穆朗玛峰的最新官方海拔高度是多少米？",
+    "answer": "根据现有资料，无法确定。",
+    "verified": true,
+    "refused": true,
+    "citations": [],
+    "expect": [
+      "无法确定"
+    ],
+    "expect_hit": true
+  }
+]

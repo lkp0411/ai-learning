@@ -1,0 +1,73 @@
+{
+  "base_vram_mib": null,
+  "configs": {
+    "baseline": {
+      "extra": [],
+      "startup_s": 4.28,
+      "vram_used_mib": 2600,
+      "vram_delta_mib": null,
+      "quality_closed": "quality_check_baseline.jsonl",
+      "quality_rag": "kv_baseline_rag5.json"
+    },
+    "flash": {
+      "extra": [
+        "--flash-attn",
+        "on"
+      ],
+      "startup_s": 4.13,
+      "vram_used_mib": 2600,
+      "vram_delta_mib": null,
+      "opt_json": "opt_flash.json"
+    },
+    "batch": {
+      "extra": [
+        "-b",
+        "512",
+        "-ub",
+        "512"
+      ],
+      "startup_s": 4.12,
+      "vram_used_mib": 2600,
+      "vram_delta_mib": null,
+      "opt_json": "opt_batch.json"
+    },
+    "ctx32k": {
+      "extra": [
+        "-c",
+        "32768"
+      ],
+      "startup_s": 4.2,
+      "vram_used_mib": 3180,
+      "vram_delta_mib": null,
+      "opt_json": "opt_ctx32k.json"
+    },
+    "kv_q8_0": {
+      "extra": [
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0"
+      ],
+      "startup_s": 4.12,
+      "vram_used_mib": 2338,
+      "vram_delta_mib": null,
+      "opt_json": "opt_kv_q8_0.json",
+      "quality_closed": "quality_check_kv_q8_0.jsonl",
+      "quality_rag": "kv_kv_q8_0_rag5.json"
+    },
+    "kv_q4_0": {
+      "extra": [
+        "-ctk",
+        "q4_0",
+        "-ctv",
+        "q4_0"
+      ],
+      "startup_s": 4.12,
+      "vram_used_mib": 2194,
+      "vram_delta_mib": null,
+      "opt_json": "opt_kv_q4_0.json",
+      "quality_closed": "quality_check_kv_q4_0.jsonl",
+      "quality_rag": "kv_kv_q4_0_rag5.json"
+    }
+  }
+}

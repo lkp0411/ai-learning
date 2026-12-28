@@ -77,3 +77,56 @@
 
 - 本报告的 short 档（69 token）与 Day6 参数扫描的短 prompt（~20 token）不同口径，不能直接对比吞吐绝对值；本报告所有档位都固定 `-c 16384 -np 4`。
 - TTFT/total 的 P50/P95 由 `benchmark.summarize()` 的线性插值分位数给出；n=10 时 P95 与 max 很接近，仅 4 档×4 并发、每档 10 请求的小样本。
+
+---
+
+## 4. Day 4：长上下文优化项复测（long / xlong × 并发 1/4）
+
+**口径**：Q4_K_M、`-ngl 99`、`-np 4`、`-c 16384`（除非另测 `-c 32768`）；long=2029 token（≈真实 RAG 的 2107）、xlong=3529 token；每档 10 个请求、每请求随机前缀（禁用前缀缓存）、每档先 warmup 一次；并发 1 和 4；同一台机器同一天测（2026-12-28），**基线也在同一天重跑**。TTFT 为并发 1 的 P50（括号里 P95）；吞吐为并发 4 的 tok/s；P95 为线性插值。
+
+### 4.1 长 prompt 优化项复测
+
+| 配置 | 启动(s) | 显存(nvidia-smi) | long TTFT(c1) | long 吞吐(c4) | xlong TTFT(c1) | xlong 吞吐(c4) |
+|---|---|---|---|---|---|---|
+| 基线 `-c 16384 -np 4` | 4.28 | 2600 MiB | 426ms (457) | 145.8 | 754ms (785) | 80.3 |
+| `--flash-attn on` | 4.13 | 2600 MiB | 427ms (453) | 145.3 | 763ms (784) | 71.1 |
+| `-b 512 -ub 512` | 4.12 | 2600 MiB | 433ms (455) | 140.4 | 773ms (785) | 75.8 |
+| `-c 32768 -np 4`（每槽 8192） | 4.20 | **3180 MiB** | 432ms (452) | 145.7 | 758ms (796) | 74.6 |
+| `-ctk q8_0 -ctv q8_0` | 4.12 | **2338 MiB** | 441ms (477) | 134.9 | 783ms (792) | 64.9 |
+| `-ctk q4_0 -ctv q4_0` | 4.12 | **2194 MiB** | 438ms (464) | 135.2 | 774ms (782) | 92.4 |
+
+> 并发 4 的 xlong 吞吐抖动较大（同配置 ±10–20%，因为 10 个请求里最慢的一个决定 wall time），**看 TTFT（prefill）更稳**：6 组 TTFT 都在 425–440ms（long）/ 754–783ms（xlong），差异 <5%。
+
+### 4.2 KV cache 量化（4 槽 × 4096 token）
+
+| KV 精度 | 参数 | 4槽×4096 KV 理论 | nvidia-smi 实测(总) | 较 fp16 省 | long TTFT(c1) | long 吞吐(c4) | RAG 长链路 5 题（命中/可验证） | 闭卷 5 题人工看 |
+|---|---|---|---|---|---|---|---|---|
+| fp16 | 默认 | 576 MiB | 2600 MiB | — | 426ms | 145.8 | **5/5 / 3/5**（基准） | 基准 |
+| q8_0 | `-ctk q8_0 -ctv q8_0` | 288 MiB | **2338 MiB** | **262 MiB** | 441ms | 134.9 | **5/5 / 3/5**（与基线一致） | 与基线相当（#4 仍出现“十四五”串台） |
+| q4_0 | `-ctk q4_0 -ctv q4_0` | 144 MiB | **2194 MiB** | **406 MiB** | 438ms | 135.2 | **4/5 / 1/5**（#19 回答被截断、缺引用） | **明显退化**：重复词（“某个某个/技术进步的的”）、#1 答非所问、#4/#5 仍把“十五五”说成“十四五” |
+
+> 实测省下的显存比理论少约 26 MiB（q8 262 vs 288、q4 406 vs 432），来自计算缓冲/对齐差异。
+> “RAG 长链路 5 题”= `perf/kv_quality_rag.py` 走真实检索+约 2000 token prompt（#4/#12/#19 可答，#21/#26 无答案）；“闭卷 5 题”= `deploy/quality_check.py --n 5`，不检索资料，只做退化粗筛。
+
+### 4.3 结论
+
+1. **`--flash-attn on` 在长 prompt 下也没有提升**：TTFT 与基线一致（453 vs 457ms），吞吐 145.3 vs 145.8 tok/s。原因是 llama-server 默认 `-fa auto`，在 CUDA 上本来就已经启用 flash attention，显式 `on` 不改变执行路径。短 prompt 的旧结论（“无用”）在长 prompt 下**同样成立**。
+2. **`-b 512 -ub 512` 无收益**：与基线持平（140.4 vs 145.8 tok/s）。注意默认 `-b` 是 2048、`-ub` 是 512，这一组其实把 logical batch 调小了，长 prompt prefill 没有可见变化。
+3. **`-c 32768` 可用，显存 +580 MiB**，与理论 +576 MiB（4×4096×36KB）一致；速度持平。每槽从 4096→8192 token，未来 RAG 想塞更多资料（>4096 token/槽）时才需要它；8GB 卡上仍装得下（3180 MiB）。
+4. **KV cache 量化：q8_0 是“省显存不伤质量”的档**：显存 2600→2338 MiB（省 262 MiB / 10%），速度在误差内；长链路 5 题与 fp16 完全一致（5/5 命中、3/5 可验证），闭卷 5 题也无明显退化。
+5. **q4_0 不推荐**：显存省得更多（406 MiB），但质量明显下降——RAG 5 题只命中 4/5、可验证 1/5（#19 的回答被截断/没引用），闭卷出现重复字、答非所问、年代错。8GB 卡上省这 100 多 MiB 不值得。
+6. **RAG 长 prompt 场景推荐配置**：`-c 16384 -np 4` + 可选 `-ctk q8_0 -ctv q8_0`；资料变多导致单槽超过 4096 时再升 `-c 32768`；`--flash-attn` 与 `-b/-ub` 不用折腾。
+
+### 4.4 参数名词解释
+
+- **TTFT（Time To First Token）**：从发出请求到收到第一个 token 的时间，主要花在 **prefill**（把整段 prompt 读进模型算 KV cache）。prompt 越长 TTFT 越大。
+- **`--flash-attn`**：Flash Attention，用更快、更省显存的注意力实现加速长序列计算；主要影响 prefill/长上下文。默认 `auto` 在 CUDA 上已开。
+- **`-b` / `-ub`**：逻辑 batch / 物理微批大小，决定一次并行计算多少 token；对长 prompt 的 prefill 吞吐有影响，但本机实测变化在误差内。
+- **`-c` / `-np`**：总上下文大小 / 并发槽数；每槽可用上下文 = `-c / -np`。`-c 4096 -np 8` 每槽只有 512，RAG 的 2000+ token prompt 会 400。
+- **KV cache 量化（`-ctk/-ctv`）**：KV cache 默认每 token 36KB（两层×36层×2 head×128×2B）；q8_0 把 K/V 各压到 8bit（每 token 18KB），q4_0 压到 4bit（9KB）。省的是显存，代价是 attention 计算精度，q4_0 在长上下文检索上会掉质量。
+
+### 4.5 产物
+
+- 脚本：`perf/opt_retest.py`（只跑 long/xlong × 并发 1/4）、`perf/run_opt_suite.py`（自动起停 5 组）、`perf/kv_quality_rag.py`（RAG 长链路质量抽样）
+- 原始数据：`perf/opt_baseline.json`、`opt_flash.json`、`opt_batch.json`、`opt_ctx32k.json`、`opt_kv_q8_0.json`、`opt_kv_q4_0.json`、`opt_suite_meta.json`
+- 质量抽样：`perf/kv_baseline_rag5.json`、`kv_q8_0_rag5.json`、`kv_q4_0_rag5.json`、`quality_check_{baseline,kv_q8_0,kv_q4_0}.jsonl`

@@ -1,0 +1,77 @@
+[
+  {
+    "id": 4,
+    "type": "single",
+    "q": "“十五五”科技自立自强目标里，全社会研发经费投入年均增长多少？",
+    "answer": "全社会研发经费投入年均增长7%以上[2]。",
+    "verified": false,
+    "refused": false,
+    "citations": [
+      2
+    ],
+    "expect": [
+      "7%",
+      "7"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 12,
+    "type": "multi",
+    "q": "“十五五”规划提出全社会研发经费投入年均增长多少？城镇调查失业率要控制在多少以下？",
+    "answer": "“十五五”规划提出全社会研发经费投入年均增长7%以上[1]。城镇调查失业率要控制在5.5%以下[2]。",
+    "verified": true,
+    "refused": false,
+    "citations": [
+      1,
+      2
+    ],
+    "expect": [
+      "7%",
+      "5.5%"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 19,
+    "type": "multi",
+    "q": "2025年新能源汽车市场增长有哪三方面驱动因素？全年新能源汽车出口多少辆？",
+    "answer": "2025年新能源汽车市场增长主要受三方面因素驱动：一是政策利好，二是企业新品密集上市，三是充电基础设施持续改善。全年新能源汽车出口达261.5万辆[2]。",
+    "verified": false,
+    "refused": false,
+    "citations": [
+      2
+    ],
+    "expect": [
+      "三方面",
+      "261.5"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 21,
+    "type": "no_answer",
+    "q": "苹果公司的 CEO 是谁？",
+    "answer": "根据现有资料，无法确定。",
+    "verified": true,
+    "refused": true,
+    "citations": [],
+    "expect": [
+      "无法确定"
+    ],
+    "expect_hit": true
+  },
+  {
+    "id": 26,
+    "type": "no_answer",
+    "q": "珠穆朗玛峰的最新官方海拔高度是多少米？",
+    "answer": "根据现有资料，无法确定。",
+    "verified": true,
+    "refused": true,
+    "citations": [],
+    "expect": [
+      "无法确定"
+    ],
+    "expect_hit": true
+  }
+]

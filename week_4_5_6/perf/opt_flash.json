@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "url": "http://127.0.0.1:8080/v1/chat/completions",
+    "model": "qwen2.5-3b-q4",
+    "label": "flash",
+    "prompts_file": "C:\\Users\\27200\\Documents\\deepseek-harness\\default-workspace\\python-demo\\learning\\week_4_5_6\\perf\\prompts.jsonl",
+    "tiers": [
+      "long",
+      "xlong"
+    ],
+    "concurrencies": [
+      1,
+      4
+    ],
+    "rounds_per_concurrency": 10,
+    "max_tokens": 128,
+    "prompt_cache_disabled_by": "random prefix (from benchmark._tag)"
+  },
+  "tiers": {
+    "long": {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 2029,
+      "concurrencies": {
+        "1": {
+          "n": 10,
+          "success": 10,
+          "failed": 0,
+          "ttft_p50": 0.42669579992070794,
+          "ttft_p95": 0.45331030001398176,
+          "ttft_p99": 0.45331030001398176,
+          "ttft_max": 0.45331030001398176,
+          "total_p50": 1.7040546000935137,
+          "total_p95": 1.7144552000099793,
+          "total_p99": 1.7144552000099793,
+          "total_max": 1.7144552000099793,
+          "tpot_avg": 0.009974999369972745,
+          "total_tokens": 1280,
+          "wall_seconds": 16.98588789999485,
+          "throughput_tok_s": 75.35667299443251
+        },
+        "4": {
+          "n": 10,
+          "success": 10,
+          "failed": 0,
+          "ttft_p50": 0.8977944999933243,
+          "ttft_p95": 1.7612090000184253,
+          "ttft_p99": 1.7612090000184253,
+          "ttft_max": 1.7612090000184253,
+          "total_p50": 3.2436635999474674,
+          "total_p95": 3.2742458999855444,
+          "total_p99": 3.2742458999855444,
+          "total_max": 3.2742458999855444,
+          "tpot_avg": 0.01588004251949372,
+          "total_tokens": 1280,
+          "wall_seconds": 8.809516499983147,
+          "throughput_tok_s": 145.2974178551625
+        }
+      }
+    },
+    "xlong": {
+      "target_tokens": 3500,
+      "actual_prompt_tokens": 3529,
+      "concurrencies": {
+        "1": {
+          "n": 10,
+          "success": 10,
+          "failed": 0,
+          "ttft_p50": 0.7626641999231651,
+          "ttft_p95": 0.784028899972327,
+          "ttft_p99": 0.784028899972327,
+          "ttft_max": 0.784028899972327,
+          "total_p50": 1.6558547000167891,
+          "total_p95": 2.1029323999537155,
+          "total_p99": 2.1029323999537155,
+          "total_max": 2.1029323999537155,
+          "tpot_avg": 0.010614800539771459,
+          "total_tokens": 903,
+          "wall_seconds": 17.14056480000727,
+          "throughput_tok_s": 52.68204464298732
+        },
+        "4": {
+          "n": 10,
+          "success": 10,
+          "failed": 0,
+          "ttft_p50": 1.806411400088109,
+          "ttft_p95": 3.22296320006717,
+          "ttft_p99": 3.22296320006717,
+          "ttft_max": 3.22296320006717,
+          "total_p50": 4.135239499970339,
+          "total_p95": 4.673711900017224,
+          "total_p99": 4.673711900017224,
+          "total_max": 4.673711900017224,
+          "tpot_avg": 0.023994792503322017,
+          "total_tokens": 953,
+          "wall_seconds": 13.403668600018136,
+          "throughput_tok_s": 71.09993751999438
+        }
+      }
+    }
+  }
+}
