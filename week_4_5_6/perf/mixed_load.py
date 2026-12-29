@@ -80,7 +80,7 @@ async def main():
         rows = [json.loads(l) for l in f if l.strip()]
     prompts = [(r["tier"], r["prompt"]) for r in rows]
 
-    out = {"meta": {"url": URL, "model": MODEL, "dist": DIST, "total": 100}, "results": {}}
+    out = {"meta": {"url": URL, "model": MODEL, "dist": DIST, "total": 100, "quantile_method": "nearest-rank", "prompt_cache_disabled_by": "random prefix"}, "results": {}}
 
     async with httpx.AsyncClient(timeout=300) as client:
         for c in [4, 8]:

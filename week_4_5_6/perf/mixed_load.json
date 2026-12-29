@@ -8,7 +8,9 @@
       "long": 20,
       "xlong": 10
     },
-    "total": 100
+    "total": 100,
+    "quantile_method": "nearest-rank",
+    "prompt_cache_disabled_by": "random prefix"
   },
   "results": {
     "4": {

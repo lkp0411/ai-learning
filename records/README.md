@@ -33,6 +33,7 @@ python-demo/learning/
 | Week 4 | 12.08–12.12 | RAG 基础 → 优化 | 向量检索（BGE + FAISS）、heading 切分、Rerank（跨段 R@1 90%→100%）、Prompt 后置 + 代码拦截（拒答 10%→90%）、阈值扫描、知识库扩到 380 chunk（R@3 95%） | `week_4_5_6/`（embedding、chunking、ingest、retrieve、answer、verify、eval_manual、eval_abc、threshold_scan） | `records/week_4_5_6/notes/records/eval_report.md`（§1–§9）、`学习记录_eval_report.md`、notes/tech/*、notes/papers/* |
 | Week 5 | 12.13–12.19 | 服务化 + 多轮 + 3B 对照 | FastAPI `/query` + `timing`；多轮 Query Rewrite（~188ms）；3B 对照：拒答 100%、JSON 95%、可验证率 95%（1.5B 为 80%/60%/15%）；抽成独立仓库 | `week_4_5_6/app/main.py`、`cli.py`、`rewrite.py`、`eval_manual.py`；独立仓库 `rag-assistant` | `records/week_4_5_6/notes/records/week5-review.md`、`job/resume.md`、`job/interview.md` |
 | Week 6 | 12.20–12.26 | 部署与量化 | llama.cpp GGUF 部署；Q4_K_M vs Q8_0 vs fp16；参数扫描 A–F；端到端延迟拆解（generate 76% / retrieve 24%）；部署决策记录 | `week_4_5_6/deploy/*`（benchmark、bench_e2e、quality_check、scan_params、rewrite_timing） | `records/week_4_5_6/bench_result.md`、`deploy/README.md`、`notes/records/学习记录_week6_day1_LOG.md` |
+| Week 7 | 12.28–01.03 | 推理性能分析 | baseline（并发 1/2/4/8，P95 nearest-rank）、prompt 长度×并发矩阵、KV cache 账本（公式 vs 实测 436MB）、混合负载 100 请求、投机解码（−3.4%~+2.9%）、RAG 分段 profile（generate 80%/rerank 19%）、FastAPI 异步修复（c4 wall 2.58→1.25s） | `week_4_5_6/perf/*`、`deploy/*` | `week_4_5_6/perf/perf_report.md`（9 章）、`perf/README.md`、`job/resume.md`、`job/interview.md` |
 
 ## 3. 想找什么 → 打开哪个文件
 
@@ -50,6 +51,9 @@ python-demo/learning/
 | 切分 / FAISS / rerank / 评测指标科普 | `week_4_5_6/notes/tech/技术笔记_*.md` | `day2_chunking.py`、`retrieve.py` |
 | 论文笔记（RAG、DPR、ColBERT、BGE、RAGAS） | `week_4_5_6/notes/papers/*.md` | —（也复制进 RAG 知识库 `docs/`） |
 | 简历 / 面试稿 | `week_4_5_6/job/resume.md`、`interview.md` | 独立仓库里也有同名文件 |
+| Week 7 推理性能报告（全） | `week_4_5_6/perf/perf_report.md` | `week_4_5_6/perf/*.py`、`perf/*.json` |
+| baseline / prompt 矩阵 / 混合负载 / 投机解码原始数据 | `week_4_5_6/perf/{baseline,prompt_matrix,mixed_load,spec_test}.json` | `perf/benchmark.py`、`prompt_matrix.py`、`mixed_load.py`、`spec_test.py` |
+| RAG 分段耗时与异步修复前后对比 | `week_4_5_6/perf/perf_report.md` §7 | `perf/profile_rag.py`、`perf/load_test.py`、`profile_rag.json`、`load_test_before.json`、`load_test_after.json` |
 | 每周学了什么、踩了什么坑 | `records/week_*/*review.md`、`LOG.md` | — |
 
 ## 4. 独立仓库 `rag-assistant`

@@ -65,6 +65,7 @@ async def main():
             "rounds_per_concurrency": ROUNDS,
             "concurrencies": CONCURRENCIES,
             "max_tokens": 128,
+            "quantile_method": "nearest-rank",
             "prompt_cache_disabled_by": "random prefix (from benchmark.one_request)",
             "note": "actual_prompt_tokens 是不加随机前缀的原始长度；实际请求会多约 8 token 的 tag",
         },
