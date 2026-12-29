@@ -54,3 +54,17 @@ EOF
 - 如果换了别的 llama.cpp 版本：`llama-cli.exe --list-devices` 应显示 `CUDA0: NVIDIA GeForce RTX 5060 Laptop GPU`，否则检查 DLL 是否齐全。
 
 详细过程与数据见 `../notes/records/学习记录_week6_day1_LOG.md` 与 `../bench_result.md`。
+
+## 推荐启动配置（按场景，2026-12-29 复测后）
+
+公共参数：`-m models/gguf/qwen2.5-3b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -ngl 99 --alias qwen2.5-3b-q4`。
+
+| 场景 | 推荐参数 | 原因（实测） |
+|---|---|---|
+| 短 prompt 压测（问题十几 token，输出 ≤128） | `-c 4096 -np 8` | 参数扫描并发 8 吞吐 239→338 tok/s（+41%）、P95(8) 4.14→2.89s |
+| RAG 长 prompt（检索 5 段资料，prompt 约 2100 token） | `-c 16384 -np 4` | 每槽 = 16384/4 = 4096；实测 RAG prompt 2107 token，`-c 4096/8192` 会 400。可另加 `--flash-attn`、`--cache-type-k q8_0 --cache-type-v q8_0`（画质/速度收益见 `perf/perf_report.md` §4），但别减少 `-c` |
+| 混合负载（短/中/长/xlong 请求混跑） | `-c 16384 -np 4` | 100 请求并发 4/8 实测 failed=0；并发 4 吞吐 251 tok/s、TTFT P95 0.50s；并发 8 吞吐 275 tok/s、TTFT P95 1.76s（超 4 槽排队） |
+
+> `-c` 是所有槽共享的总上下文，每槽 = `-c / -np`；RAG prompt 2107 token 要求每槽 ≥ 4096，所以 `-np 8` 配 `-c 4096` 时每槽只有 512，RAG 请求会直接 400。
+
+**投机解码（可选，实测收益有限，不推荐）**：需额外 `-md models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf -ngld 99` 启动；同日对照（同 16384/4）短 prompt 并发 1/4、long/xlong 并发 1 吞吐变化 -3%~+2%（噪声内），显存 +116 MiB（3895→4011 MiB）。详见 `perf/perf_report.md` §6。

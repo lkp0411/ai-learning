@@ -181,3 +181,42 @@
 3. **FastAPI 并发阻塞修好了**：并发 4 的 wall 从 2.58s 降到 1.25s（不再 4×串行）；并发 8 仍受限 llama-server 4 槽排队，p95 0.88s。
 
 产物：`perf/profile_rag.py` / `profile_rag.json`、`perf/load_test.py` / `load_test_before.json` / `load_test_after.json`、`perf/perf_report.md`（本节）；代码改动：`retrieve.py`（`return_timing` + 索引缓存）、`app/main.py`（`run_in_threadpool`）。
+
+## 6. Day 6：混合负载压测 + 投机解码
+
+### 6.1 混合负载（`perf/mixed_load.py` → `perf/mixed_load.json`）
+
+配置：Q4_K_M，llama-server `-c 16384 -np 4 --alias qwen2.5-3b-q4`；并发 4 / 8 各 100 请求（随机顺序，按 40% short(40 tok) / 30% medium(800) / 20% long(2000) / 10% xlong(3500) 混合；每档先 warmup 3 次；随机 tag 前缀禁缓存）。
+
+| 并发 | 请求数 | failed | wall | 吞吐 (tok/s) | TTFT P50 | TTFT P95 | TTFT P99 | total P50 | total P95 | total P99 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 100 | 0 | 47.65s | 251.4 | 0.101s | 0.496s | 0.960s | 1.656s | 2.800s | 3.250s |
+| 8 | 100 | 0 | 43.21s | 275.3 | 0.193s | 1.756s | 1.789s | 1.811s | 3.591s | 4.211s |
+
+分档 TTFT P95（秒）：
+
+| 并发 | short | medium | long | xlong |
+|---|---|---|---|---|
+| 4 | 0.203 | 0.204 | 0.157 | 1.600 |
+| 8 | 1.488 | 1.755 | 1.782 | 1.843 |
+
+- **failed = 0**：四种长度混合、并发 4/8 下都没有 400（上下文够）或 OOM。
+- 并发 8 吞吐只比 4 高 9.5%（251→275），但 TTFT P95 从 0.50s 涨到 1.76s：只有 4 个槽，短/中/长请求和 xlong 互相排队；延迟敏感场景应该用 `-np 4`。
+- 并发 4 时 xlong 的 TTFT P95 1.60s 明显高于其它档（3500 token prompt 需要先 prefill 完才有首 token），其余三档都在 0.16–0.20s。
+
+### 6.2 投机解码（`perf/spec_test.py` → `spec_draft.json` / `spec_baseline.json`）
+
+- 探测：`--help` 里投机解码参数是 `--spec-draft-model / -md`、`--spec-draft-ngl / -ngld`、`--spec-draft-n-max`（默认 3）、`--spec-draft-n-min`、`--spec-draft-p-min`；旧的 `--draft/--draft-max` 已移除。
+- draft 模型：`Qwen/Qwen2.5-0.5B-Instruct-GGUF` 的 `qwen2.5-0.5b-instruct-q4_k_m.gguf`（491MB）下到 `models/gguf/`。
+- 启动：`... -md models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf -ngld 99`，其余同 `-c 16384 -np 4`。显存 3895→4011 MiB（+116 MiB）。
+- 同日对照（每档 warmup 1 次 + 10 轮，随机 tag 禁缓存）：
+
+| 测试项 | 无 draft 基线 | 挂 draft | 变化 |
+|---|---|---|---|
+| short，并发 1 | 112.3 tok/s | 112.6 tok/s | +0.3% |
+| short，并发 4 | 263.3 tok/s | 254.3 tok/s | -3.4% |
+| long，并发 1 | 76.2 tok/s | 76.4 tok/s | +0.3% |
+| xlong，并发 1 | 58.1 tok/s | 59.8 tok/s | +2.9% |
+| 显存 | 3895 MiB | 4011 MiB | +116 MiB |
+
+**结论**：在当前 8GB 笔记本 + 3B Q4 + 0.5B draft 组合下，投机解码基本没有收益（-3.4%~+2.9%，在重复请求波动范围内），还多占 116MiB 显存，不建议默认开启（可能接受率低 + draft 前向本身占带宽；未单独记录 acceptance rate）。若想再试可换更大/同系列的 draft 或调 `--spec-draft-n-max`，但按目前数据不优先。
