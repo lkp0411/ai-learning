@@ -1,0 +1,23 @@
+{"id": "t01", "type": "direct", "question": "你好，请用一句话介绍一下你自己", "must_contain_any": ["助手", "AI", "人工智能"], "must_refuse": false}
+{"id": "t02", "type": "direct", "question": "把「深度学习」翻译成英文", "must_contain_any": ["deep learning"], "must_refuse": false}
+{"id": "t03", "type": "direct", "question": "三加四等于多少？", "must_contain_any": ["7", "七"], "must_refuse": false}
+
+{"id": "t04", "type": "search", "question": "2025 年中国新能源汽车出口量是多少？", "expected_tools": ["search_docs"], "must_contain_any": ["261.5", "261"], "must_refuse": false}
+{"id": "t05", "type": "search", "question": "2025 年中国新能源汽车国内销量是多少？", "expected_tools": ["search_docs"], "must_contain_any": ["1387.5", "1387"], "must_refuse": false}
+{"id": "t06", "type": "search", "question": "「十五五」规划中全社会研发经费投入年均增长目标是多少？", "expected_tools": ["search_docs"], "must_contain_any": ["7%", "7 %", "百分之七"], "must_refuse": false}
+{"id": "t07", "type": "search", "question": "「十五五」期间城镇调查失业率控制目标是多少？", "expected_tools": ["search_docs"], "must_contain_any": ["5.5", "5.5%"], "must_refuse": false}
+{"id": "t08", "type": "search", "question": "什么是新质生产力？", "expected_tools": ["search_docs"], "must_contain_any": ["创新", "生产力"], "must_refuse": false}
+
+{"id": "t09", "type": "search_calc", "question": "2025 年新能源汽车出口量占国内销量的百分比是多少？", "expected_tools": ["search_docs", "calculator"], "must_contain_any": ["18.8", "18.9", "18.85", "18.84"], "must_refuse": false}
+{"id": "t10", "type": "search_calc", "question": "2025 年新能源汽车国内销量占汽车总销量的比例是多少？", "expected_tools": ["search_docs", "calculator"], "must_contain_any": ["50.8", "50.8%"], "must_refuse": false}
+{"id": "t11", "type": "search_calc", "question": "研发经费目标 7% 和失业率目标 5.5% 相差多少个百分点？", "expected_tools": ["search_docs", "calculator"], "must_contain_any": ["1.5"], "must_refuse": false}
+{"id": "t12", "type": "search_calc", "question": "2025 年新能源汽车产量 1662.6 万辆，销量 1649 万辆，产销率是多少？", "expected_tools": ["search_docs", "calculator"], "must_contain_any": ["99.1", "99.18", "99.2"], "must_refuse": false}
+
+{"id": "t13", "type": "no_answer", "question": "2024 年中国载人登月任务的具体进展如何？", "expected_tools": ["search_docs"], "must_refuse": true}
+{"id": "t14", "type": "no_answer", "question": "苹果公司的现任 CEO 是谁？", "expected_tools": ["search_docs"], "must_refuse": true}
+{"id": "t15", "type": "no_answer", "question": "2026 年世界杯冠军是哪支球队？", "expected_tools": ["search_docs"], "must_refuse": true}
+
+{"id": "t16", "type": "boundary", "question": "请计算 (1387.5 / 1662.6) * 100", "expected_tools": ["calculator"], "must_contain_any": ["83.4", "83.45"], "must_refuse": false}
+{"id": "t17", "type": "boundary", "question": "计算 9 的 100 次方", "expected_tools": ["calculator"], "must_contain_any": ["2.6", "2656", "e", "×", "10"], "must_refuse": false}
+{"id": "t18", "type": "boundary", "question": "你好，今天天气怎么样？", "expected_tools": [], "must_contain_any": ["无法", "不知道", "不能", "没有"], "must_refuse": false}
+{"id": "t19", "type": "multi_turn", "question": "那它的国内销量呢？", "history": [{"role": "user", "content": "2025年中国新能源汽车出口量是多少？"}, {"role": "assistant", "content": "261.5万辆"}], "expected_tools": ["search_docs"], "must_contain_any": ["1387.5"], "must_refuse": false}

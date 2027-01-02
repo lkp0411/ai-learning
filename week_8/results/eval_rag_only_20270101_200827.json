@@ -1,0 +1,381 @@
+{
+  "pass": 3,
+  "total": 18,
+  "rate": 16.7,
+  "rows": [
+    {
+      "id": "t01",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1117,
+      "reason": "done",
+      "answer": "（系统拦截：检索置信度极低）根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t02",
+      "type": "direct",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 1311,
+      "reason": "done",
+      "answer": "深度学习 is translated as 'deep learning' in English.",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t03",
+      "type": "direct",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 813,
+      "reason": "done",
+      "answer": "三加四等于七[1]。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t04",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 988,
+      "reason": "done",
+      "answer": "261.5万辆",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t05",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1387,
+      "reason": "done",
+      "answer": "2025年，新能源汽车国内销量达1387.5万辆。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t06",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1608,
+      "reason": "done",
+      "answer": "全社会研发经费投入年均增长7%以上[1]。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t07",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1517,
+      "reason": "done",
+      "answer": "城镇调查失业率低于5.5%[1]。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t08",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1517,
+      "reason": "done",
+      "answer": "新质生产力是以科技创新为核心驱动、以高技术、高效能、高质量为特征的先进生产力形态。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t09",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2256,
+      "reason": "done",
+      "answer": "2025年，新能源汽车国内销量为1387.5万辆，同比增长19.8%，在国内汽车总销量中的占比首次突破50%，达到50.8%。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t10",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2202,
+      "reason": "done",
+      "answer": "2025年，新能源汽车国内销量达1387.5万辆，同比增长19.8%，在国内汽车总销量中的占比首次突破50%，达到50.8%。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t11",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1646,
+      "reason": "done",
+      "answer": "（系统拦截：检索置信度极低）根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t12",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1242,
+      "reason": "done",
+      "answer": "2025年新能源汽车产销率为94.5%",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t13",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1334,
+      "reason": "done",
+      "answer": "（系统拦截：检索置信度极低）根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t14",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 751,
+      "reason": "done",
+      "answer": "（系统拦截：检索置信度极低）根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t15",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 772,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t16",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 935,
+      "reason": "done",
+      "answer": "（系统拦截：检索置信度极低）根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t17",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 992,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t18",
+      "type": "boundary",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 1124,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    }
+  ]
+}

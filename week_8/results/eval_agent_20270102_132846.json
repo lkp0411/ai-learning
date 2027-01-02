@@ -1,0 +1,375 @@
+{
+  "pass": 0,
+  "total": 18,
+  "rate": 0.0,
+  "rows": [
+    {
+      "id": "t01",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2093,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t02",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2009,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t03",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2015,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t04",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2019,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t05",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2010,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t06",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2013,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t07",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2015,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t08",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2015,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t09",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2014,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t10",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2008,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t11",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2021,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t12",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2010,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t13",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2009,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": false,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t14",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2018,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": false,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t15",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2009,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": false,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t16",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2017,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t17",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2010,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t18",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2016,
+      "reason": "llm_error: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "answer": "",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    }
+  ]
+}

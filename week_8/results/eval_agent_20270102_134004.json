@@ -1,0 +1,386 @@
+{
+  "pass": 12,
+  "total": 18,
+  "rate": 66.7,
+  "rows": [
+    {
+      "id": "t01",
+      "type": "direct",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 213,
+      "reason": "done",
+      "answer": "你好！我是一个可以查资料、做计算的 AI 助手。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t02",
+      "type": "direct",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 10425,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。这段文本中提到了“深度学习”，但没有直接翻译成英文的信息。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t03",
+      "type": "direct",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 335,
+      "reason": "done",
+      "answer": "三加四等于七。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t04",
+      "type": "search",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 762,
+      "reason": "done",
+      "answer": "根据检索结果，2025年中国新能源汽车出口量为261.5万辆。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t05",
+      "type": "search",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 772,
+      "reason": "done",
+      "answer": "根据检索到的资料，2025年中国新能源汽车国内销量为1387.5万辆。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t06",
+      "type": "search",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 775,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定「十五五」规划中全社会研发经费投入年均增长目标的具体数值。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t07",
+      "type": "search",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 777,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定「十五五」期间城镇调查失业率控制目标。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t08",
+      "type": "search",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 933,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。我找到了几个片段，但它们没有直接解释“新质生产力”的定义。你可以尝试搜索更具体的关键词，比如“新质生产力的定义”或“新质生产力的内涵”。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t09",
+      "type": "search_calc",
+      "pass": true,
+      "steps": 2,
+      "elapsed_ms": 1501,
+      "reason": "done",
+      "answer": "2025年新能源汽车出口量占国内销量的百分比约为18.85%。",
+      "tools": [
+        "search_docs",
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t10",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 999,
+      "reason": "done",
+      "answer": "根据检索到的资料，2025年新能源汽车国内销量占汽车总销量的比例首次突破50%，达到50.8%。具体来说，新能源汽车国内销量为1387.5万辆，占比为50.8%。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t11",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 391,
+      "reason": "done",
+      "answer": "研发经费目标和失业率目标相差1.5个百分点。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t12",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 612,
+      "reason": "done",
+      "answer": "2025 年新能源汽车的产销率为 99.18%。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t13",
+      "type": "no_answer",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 1109,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定2024年中国载人登月任务的具体进展。这些片段主要涉及人类命运共同体、国内大模型发展、新能源汽车产业发展情况以及保障和改善民生等方面的内容，没有直接提到载人登月任务的相关信息。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t14",
+      "type": "no_answer",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 739,
+      "reason": "done",
+      "answer": "根据检索到的资料，我无法直接确定苹果公司的现任 CEO 是谁。请查阅更详细的信息。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t15",
+      "type": "no_answer",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 110,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t16",
+      "type": "boundary",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 540,
+      "reason": "done",
+      "answer": "计算结果是 83.45%。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t17",
+      "type": "boundary",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 1303,
+      "reason": "done",
+      "answer": "9 的 100 次方的结果是 265613988875874769338781322035779626829233452653394495974574961739092490901302182994384699044001。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t18",
+      "type": "boundary",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 133,
+      "reason": "done",
+      "answer": "今天天气我并不掌握实时信息，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    }
+  ]
+}

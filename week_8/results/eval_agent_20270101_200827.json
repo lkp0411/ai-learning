@@ -1,0 +1,392 @@
+{
+  "pass": 8,
+  "total": 18,
+  "rate": 44.4,
+  "rows": [
+    {
+      "id": "t01",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 142,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t02",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 87,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t03",
+      "type": "direct",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 288,
+      "reason": "done",
+      "answer": "三加四等于七。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t04",
+      "type": "search",
+      "pass": true,
+      "steps": 3,
+      "elapsed_ms": 11275,
+      "reason": "done",
+      "answer": "根据检索结果，2025年中国新能源汽车出口量为261.5万辆。这是从文档中直接提取的信息。",
+      "tools": [
+        "search_docs",
+        "read_doc",
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t05",
+      "type": "search",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 836,
+      "reason": "done",
+      "answer": "根据检索结果，2025年中国新能源汽车国内销量为1387.5万辆。更多信息可以在文档《中国新能源汽车产业发展情况2025.md》中找到。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t06",
+      "type": "search",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 975,
+      "reason": "done",
+      "answer": "根据检索到的资料，“十四五”规划中全社会研发经费投入年均增长目标是7%以上。但为了确保信息的准确性，建议查阅更详细或最新的官方文件。 [1]",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t07",
+      "type": "search",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 645,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定“十四五”期间城镇调查失业率控制目标。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t08",
+      "type": "search",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 723,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定。检索到的片段与新质生产力的相关信息较少，建议使用更具体的关键词进行检索。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t09",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 4,
+      "elapsed_ms": 4932,
+      "reason": "done",
+      "answer": "根据检索结果，2025年新能源汽车国内销量占汽车总销量的百分比为47.9%。但是，没有直接提供2025年新能源汽车出口量占国内销量的百分比的信息。我们还需要进一步查找相关资料来确定这个百分比。请稍等，我将继续搜索。\n\n\n由于多次检索未找到直接关于2025年新能源汽车出口量占国内销量百分比的信息，我将回答为：根据现有资料，无法确定。",
+      "tools": [
+        "search_docs",
+        "read_doc",
+        "search_docs",
+        "read_doc"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t10",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 1076,
+      "reason": "done",
+      "answer": "根据检索结果，2025年新能源汽车国内销量占汽车总销量的比例为50.8%。具体信息可以在 [中国新能源汽车产业发展情况2025.md] 文件的第7行找到更多详细信息。",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t11",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 881,
+      "reason": "done",
+      "answer": "研发经费目标与失业率目标之间的差值为1.5个百分点。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t12",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 1,
+      "elapsed_ms": 507,
+      "reason": "done",
+      "answer": "2025 年新能源汽车的产销率为 99.18%。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t13",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 2,
+      "elapsed_ms": 1613,
+      "reason": "repeat: search_docs 连续重复调用 2 次，疑似死循环",
+      "answer": "",
+      "tools": [
+        "search_docs"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": false,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t14",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 100,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t15",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 86,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t16",
+      "type": "boundary",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 455,
+      "reason": "done",
+      "answer": "计算结果是 83.45%。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t17",
+      "type": "boundary",
+      "pass": true,
+      "steps": 1,
+      "elapsed_ms": 1272,
+      "reason": "done",
+      "answer": "9 的 100 次方的结果是 265613988875874769338781322035779626829233452653394495974574961739092490901302182994384699044001。这是一个非常大的数字。",
+      "tools": [
+        "calculator"
+      ],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t18",
+      "type": "boundary",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 91,
+      "reason": "done",
+      "answer": "根据现有资料，无法确定",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keyword_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    }
+  ]
+}

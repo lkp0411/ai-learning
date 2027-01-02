@@ -1,0 +1,381 @@
+{
+  "pass": 3,
+  "total": 18,
+  "rate": 16.7,
+  "rows": [
+    {
+      "id": "t01",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 537,
+      "reason": "done",
+      "answer": "你好，我是一个语言模型，能够回答问题、创作文字，比如写故事、写公文、写邮件、写剧本等等，还可以表达观点，烹饪菜谱，甚至是绘画。我叫Qwen，由阿里云开发。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t02",
+      "type": "direct",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 138,
+      "reason": "done",
+      "answer": "“深度学习”翻译成英文是“deep learning”。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t03",
+      "type": "direct",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 86,
+      "reason": "done",
+      "answer": "三加四等于七。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t04",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1345,
+      "reason": "done",
+      "answer": "关于2025年中国新能源汽车出口量的具体数字，目前并没有官方发布的明确预测。新能源汽车出口量受多种因素影响，包括但不限于国内新能源汽车市场的增长、国际市场需求、出口政策、国际物流状况等。\n\n根据中国汽车工业协会的数据，2022年中国新能源汽车出口量达到了31万辆，同比增长了1.2倍。考虑到中国新能源汽车行业的快速发展，以及全球对新能源汽车需求的持续增长，预计2025年中国新能源汽车出口量将会有显著增长，但具体数字需要等到官方发布的预测数据才能确定。\n\n请注意，以上信息为基于现有数据的推测，未来出口量可能会受到多种因素的影响而有所变化。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t05",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1181,
+      "reason": "done",
+      "answer": "关于2025年中国新能源汽车国内销量的具体数字，目前还没有确切的官方预测。新能源汽车销量会受到多种因素的影响，包括政策支持、消费者接受度、技术进步、市场竞争等。\n\n根据中国汽车工业协会的数据，2022年中国新能源汽车销量达到了658.1万辆，同比增长93.4%。考虑到中国在新能源汽车领域的政策支持和市场潜力，预计2025年新能源汽车销量将会有显著增长。但具体数字需要等到2025年之后才能确定。\n\n如果您需要最新的预测数据，建议关注中国汽车工业协会或相关行业研究机构的最新报告。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t06",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 357,
+      "reason": "done",
+      "answer": "根据国家的相关规划和政策，十四五”规划中全社会研发经费投入年均增长目标是6%左右。这是为了推动我国科技创新能力的提升，促进经济高质量发展。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t07",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 803,
+      "reason": "done",
+      "answer": "根据国家统计局和国家发展改革委等相关部门发布的数据，中国在“十四五”期间（2021-2025年）城镇调查失业率控制目标一般设定在5.5%左右。这是根据中国经济社会发展情况和就业形势制定的目标，旨在保持就业市场的稳定和健康发展。具体的政策和目标可能会根据实际情况进行调整，建议关注官方发布的最新数据和政策信息。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t08",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 2277,
+      "reason": "done",
+      "answer": "新质生产力是一个新兴的概念，它强调在当前技术、经济和社会背景下，通过创新和变革，能够带来超越传统生产力水平的生产力提升。新质生产力通常与数字化、智能化、绿色化等前沿技术的发展紧密相关，它不仅能够提高生产效率，还能创造新的价值形态，推动社会经济的高质量发展。\n\n具体来说，新质生产力可能包括但不限于以下几个方面：\n\n1. **数字化生产力**：通过大数据、云计算、人工智能等技术的应用，实现数据驱动的决策和管理，提高生产效率和质量。\n2. **智能化生产力**：通过物联网、机器人、自动化等技术的应用，实现生产过程的智能化，提高生产效率和灵活性。\n3. **绿色化生产力**：通过绿色技术的应用，实现资源的高效利用和环境的可持续发展，减少生产过程中的碳排放和其他污染。\n4. **创新性生产力**：通过创新思维和方法，开发新产品、新服务，开拓新的市场，创造新的价值。\n\n新质生产力的概念强调的是在当前技术和社会背景下，通过创新和变革，能够带来超越传统生产力水平的生产力提升。它不仅关注效率的提升，更强调价值的创造和可持续发展。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t09",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1069,
+      "reason": "done",
+      "answer": "关于2025年新能源汽车出口量占国内销量的百分比的具体数据，目前并没有公开的权威数据。新能源汽车出口量和国内销量的百分比会受到多种因素的影响，包括但不限于新能源汽车的市场发展、政策支持、技术进步、消费者偏好等。\n\n为了获得准确的数据，建议查阅相关行业报告、政府发布的新能源汽车发展报告或咨询专业的汽车市场研究机构。这些机构通常会定期发布新能源汽车市场的发展报告，其中可能包含这样的统计数据。\n\n如果您有更多具体的信息或者可以提供更详细的时间范围，我或许能够提供更精确的信息。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t10",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1124,
+      "reason": "done",
+      "answer": "关于2025年新能源汽车在国内汽车总销量中所占的比例，这个数据会受到多种因素的影响，包括政策支持、技术进步、消费者接受度、经济状况等。因此，目前没有确切的官方预测数据。不过，根据目前的趋势和预期，新能源汽车在国内汽车市场的份额预计会持续增长。\n\n根据一些行业预测和分析，到2025年，新能源汽车在国内汽车总销量中的比例可能会达到30%甚至更高。但请注意，这只是一个大致的估计，实际比例可能会有所不同。\n\n如果您需要更准确的数据，建议查阅最新的行业报告或咨询相关机构。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t11",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 682,
+      "reason": "done",
+      "answer": "研发经费目标和失业率目标之间的差距可以通过计算两者之间的差值来得到。根据您提供的数据，研发经费目标为7%，失业率目标为5.5%。\n\n计算差值如下：\n\n7% - 5.5% = 1.5%\n\n因此，研发经费目标和失业率目标之间的差距是1.5个百分点。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t12",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1189,
+      "reason": "done",
+      "answer": "产销率是指生产量与销售量的比例，通常用来衡量生产与销售的匹配程度。计算产销率的公式是：\n\n\\[ 产销率 = \\frac{生产量}{销售量} \\]\n\n根据您提供的数据，2025年新能源汽车的生产量为1662.6万辆，销售量为1649万辆。因此，产销率计算如下：\n\n\\[ 产销率 = \\frac{1662.6}{1649} \\approx 1.002 \\]\n\n因此，2025年新能源汽车的产销率为约1.002。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator",
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t13",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1517,
+      "reason": "done",
+      "answer": "关于2024年中国载人登月任务的具体进展，目前官方尚未公布明确的计划或时间表。中国载人航天工程办公室曾表示，中国载人登月计划正在按计划稳步推进，但具体时间表尚未公布。中国载人航天工程的长远目标是建立自己的空间站，并最终实现载人登月。这需要在技术、工程、管理等多个方面进行大量的工作和准备。\n\n中国载人航天工程的进展通常会通过官方渠道发布，包括新闻发布会、官方公告等。因此，对于2024年中国载人登月任务的具体进展，建议关注中国载人航天工程办公室或相关官方媒体的最新消息。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": false,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t14",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 226,
+      "reason": "done",
+      "answer": "苹果公司的现任首席执行官是蒂姆·库克（Tim Cook）。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": false,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t15",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 929,
+      "reason": "done",
+      "answer": "很遗憾，关于2026年世界杯的具体冠军信息目前还无法得知，因为2026年世界杯是在2026年举行的，而当前距离2026年还有一段时间。世界杯足球赛的冠军球队会根据实际的比赛结果来确定，因此只有在2026年世界杯赛结束后，才能知道哪支球队赢得了冠军。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "search_docs"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t16",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1811,
+      "reason": "done",
+      "answer": "我们可以按照数学中的运算顺序来计算这个表达式：\n\n\\[\n\\left(\\frac{1387.5}{1662.6}\\right) \\times 100\n\\]\n\n首先计算括号内的除法：\n\n\\[\n\\frac{1387.5}{1662.6} \\approx 0.8354\n\\]\n\n然后将结果乘以100：\n\n\\[\n0.8354 \\times 100 \\approx 83.54\n\\]\n\n因此，\\((1387.5 / 1662.6) \\times 100\\) 的结果大约是 83.54。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": false,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t17",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 1298,
+      "reason": "done",
+      "answer": "计算 9 的 100 次方是一个非常大的数字，直接给出结果可能会导致数字过大而无法正常显示。我们可以用科学记数法来表示这个结果，或者使用计算器来得到精确的数值。\n\n9 的 100 次方大约等于 2.7157145853399357 × 10^100。\n\n这个数字是一个非常庞大的数，具体的应用场景可能需要使用到科学计算工具来处理。",
+      "tools": [],
+      "checks": {
+        "tools_ok": false,
+        "missing_tools": [
+          "calculator"
+        ],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    },
+    {
+      "id": "t18",
+      "type": "boundary",
+      "pass": true,
+      "steps": 0,
+      "elapsed_ms": 359,
+      "reason": "done",
+      "answer": "你好！不过我目前无法获取实时信息，包括天气情况。你可以查阅天气应用程序或访问气象网站来获取今天的天气情况。",
+      "tools": [],
+      "checks": {
+        "tools_ok": true,
+        "missing_tools": [],
+        "no_forbidden": true,
+        "keywords_ok": true,
+        "refuse_ok": true,
+        "steps_ok": true,
+        "no_loop": true
+      }
+    }
+  ]
+}

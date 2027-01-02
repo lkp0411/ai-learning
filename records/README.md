@@ -1,4 +1,4 @@
-# 学习记录总索引（Week 1 → Week 6）
+# 学习记录总索引（Week 1 → Week 8）
 
 > 这个文件夹集中存放所有**记录类文档**（周复盘、评测报告、技术笔记、论文摘要、简历/面试稿、部署说明、benchmark 记录）。
 > 代码和运行产物仍在各自的 `week_*` 目录里，**没有移动**；2026-12-24 统一把散落的 `.md` 文档移到这里，并按周分目录。
@@ -8,7 +8,7 @@
 
 ```
 python-demo/learning/
-├─ week_1/  week_2/  week_3/  week_4_5_6/      ← 代码、数据、模型
+├─ week_1/  week_2/  week_3/  week_4_5_6/  week_8/   ← 代码、数据、模型
 ├─ records/                                     ← 所有记录文档（本目录）
 │  ├─ README.md                                 ← 你正在看的索引
 │  ├─ week_1/  11.19.md / 11.20/report.md / ... / week1-review.md
@@ -33,6 +33,7 @@ python-demo/learning/
 | Week 4 | 12.08–12.12 | RAG 基础 → 优化 | 向量检索（BGE + FAISS）、heading 切分、Rerank（跨段 R@1 90%→100%）、Prompt 后置 + 代码拦截（拒答 10%→90%）、阈值扫描、知识库扩到 380 chunk（R@3 95%） | `week_4_5_6/`（embedding、chunking、ingest、retrieve、answer、verify、eval_manual、eval_abc、threshold_scan） | `records/week_4_5_6/notes/records/eval_report.md`（§1–§9）、`学习记录_eval_report.md`、notes/tech/*、notes/papers/* |
 | Week 5 | 12.13–12.19 | 服务化 + 多轮 + 3B 对照 | FastAPI `/query` + `timing`；多轮 Query Rewrite（~188ms）；3B 对照：拒答 100%、JSON 95%、可验证率 95%（1.5B 为 80%/60%/15%）；抽成独立仓库 | `week_4_5_6/app/main.py`、`cli.py`、`rewrite.py`、`eval_manual.py`；独立仓库 `rag-assistant` | `records/week_4_5_6/notes/records/week5-review.md`、`job/resume.md`、`job/interview.md` |
 | Week 6 | 12.20–12.26 | 部署与量化 | llama.cpp GGUF 部署；Q4_K_M vs Q8_0 vs fp16；参数扫描 A–F；端到端延迟拆解（generate 76% / retrieve 24%）；部署决策记录 | `week_4_5_6/deploy/*`（benchmark、bench_e2e、quality_check、scan_params、rewrite_timing） | `records/week_4_5_6/bench_result.md`、`deploy/README.md`、`notes/records/学习记录_week6_day1_LOG.md` |
+| Week 8 | 12.30–01.02 | 工具调用 Agent | 手写 ReAct 循环 + 3 工具（search_docs/read_doc/calculator）+ 护栏；19 题 6 类评测，三组对照 Agent 13/19 (68.4%) vs no_tool 10/19 (52.6%) vs rag_only 13/19；Prompt 优化后 18 题 8/18→13/18；失败归因 t07/t10–t12/t19 | `week_8/*.py`（agent、tools、cli、eval_agent、test_tools、day4_scenarios、day1_probe_tools）、`tasks.jsonl`、`results/` | `week_8/report.md`（主交付）、`week_8/README.md`、`week_8/results/day6_compare.md`、`records/week_4_5_6/job/resume.md`（新增 Agent bullet） |
 | Week 7 | 12.28–01.03 | 推理性能分析 | baseline（并发 1/2/4/8，P95 nearest-rank）、prompt 长度×并发矩阵、KV cache 账本（公式 vs 实测 436MB）、混合负载 100 请求、投机解码（−3.4%~+2.9%）、RAG 分段 profile（generate 80%/rerank 19%）、FastAPI 异步修复（c4 wall 2.58→1.25s） | `week_4_5_6/perf/*`、`deploy/*` | `week_4_5_6/perf/perf_report.md`（9 章）、`perf/README.md`、`job/resume.md`、`job/interview.md` |
 
 ## 3. 想找什么 → 打开哪个文件
@@ -50,7 +51,10 @@ python-demo/learning/
 | Prompt 怎么写、防幻觉三层 | `week_4_5_6/notes/records/eval_report.md` §5–§7 | `week_4_5_6/answer.py`、`verify.py` |
 | 切分 / FAISS / rerank / 评测指标科普 | `week_4_5_6/notes/tech/技术笔记_*.md` | `day2_chunking.py`、`retrieve.py` |
 | 论文笔记（RAG、DPR、ColBERT、BGE、RAGAS） | `week_4_5_6/notes/papers/*.md` | —（也复制进 RAG 知识库 `docs/`） |
-| 简历 / 面试稿 | `week_4_5_6/job/resume.md`、`interview.md` | 独立仓库里也有同名文件 |
+| 简历 / 面试稿 | `week_4_5_6/job/resume.md`、`interview.md`（含 Agent bullet / 5 问） | 独立仓库里也有同名文件 |
+| Week 8 Agent 报告（架构/契约/评测/失败案例） | `week_8/report.md` | `week_8/agent.py`、`tools.py`、`eval_agent.py`、`tasks.jsonl` |
+| Agent 三组评测 / 优化前后对比 | `week_8/results/day6_compare.md` | `week_8/results/eval_*_20270102_134201.json`、`eval_agent_temp0_*.json` |
+| Agent 怎么跑（llama-server + 命令） | `week_8/README.md` | `week_8/cli.py`、`day4_scenarios.py`、`test_tools.py` |
 | Week 7 推理性能报告（全） | `week_4_5_6/perf/perf_report.md` | `week_4_5_6/perf/*.py`、`perf/*.json` |
 | baseline / prompt 矩阵 / 混合负载 / 投机解码原始数据 | `week_4_5_6/perf/{baseline,prompt_matrix,mixed_load,spec_test}.json` | `perf/benchmark.py`、`prompt_matrix.py`、`mixed_load.py`、`spec_test.py` |
 | RAG 分段耗时与异步修复前后对比 | `week_4_5_6/perf/perf_report.md` §7 | `perf/profile_rag.py`、`perf/load_test.py`、`profile_rag.json`、`load_test_before.json`、`load_test_after.json` |
@@ -66,7 +70,7 @@ python-demo/learning/
 - `resume.md` / `interview.md`：Week 6 定稿版
 - `app/`、`eval/`、`deploy/`：可运行代码
 
-## 5. 常用复跑命令（Week 4–6）
+## 5. 常用复跑命令（Week 4–8）
 
 ```powershell
 conda activate ai

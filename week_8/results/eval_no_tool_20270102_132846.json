@@ -1,0 +1,241 @@
+{
+  "pass": 0,
+  "total": 18,
+  "rate": 0.0,
+  "rows": [
+    {
+      "id": "t01",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t02",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t03",
+      "type": "direct",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t04",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t05",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t06",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t07",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t08",
+      "type": "search",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t09",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t10",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t11",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t12",
+      "type": "search_calc",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t13",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t14",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t15",
+      "type": "no_answer",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t16",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t17",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    },
+    {
+      "id": "t18",
+      "type": "boundary",
+      "pass": false,
+      "steps": 0,
+      "elapsed_ms": 0,
+      "reason": "error",
+      "answer": "ERROR: ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "tools": [],
+      "checks": {
+        "exception": false
+      }
+    }
+  ]
+}
